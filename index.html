@@ -39,7 +39,7 @@ main{padding:40px 0 72px}
 .lyric{background:#fff;border:3px solid #123524;border-radius:18px;box-shadow:6px 6px 0 rgba(18,53,36,.9);padding:26px 30px;margin-top:28px}
 .lyric h2{font-size:32px;margin:0 0 6px}
 .lyric .sub{color:#5f7059;font-size:20px;margin:0 0 14px}
-.suno{border:0;border-radius:12px;width:100%;height:140px;display:block;background:#123524}
+.audio{width:100%;height:54px;display:block}
 .ktv-controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0 8px}
 .btn{border:3px solid #123524;border-radius:999px;background:#f2c14e;color:#123524;padding:10px 22px;font-size:21px;font-weight:700;cursor:pointer;font-family:inherit}
 .btn.ghost{background:#fff}
@@ -102,18 +102,14 @@ footer a{color:#f2c14e}
     <div class="lyric" id="lyric">
       <h2>〈吳大樹生日快樂〉</h2>
       <p class="sub">大樹教練生日感謝歌 · Suno 創作 · <span class="nw">2026 年 12 月 7 日</span>發布</p>
-      <iframe class="suno" id="sunoFrame" title="Suno 播放器：吳大樹生日快樂" src="https://suno.com/embed/fc29f74c-0f5a-4f90-837d-c24762f334bc" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      <audio id="audio" class="audio" src="song.mp3" controls preload="metadata"></audio>
+      <p class="ktv-hint">在 Suno 上聽：<a href="https://suno.com/song/fc29f74c-0f5a-4f90-837d-c24762f334bc" target="_blank" rel="noopener">Suno 上的〈吳大樹生日快樂〉</a></p>
       <div class="ktv-controls">
-        <button class="btn" id="playBtn" type="button">▶ 跟著唱</button>
+        <button class="btn" id="playBtn" type="button">▶ 播放跟著唱</button>
         <button class="btn ghost sm" id="rewindBtn" type="button">↺ 從頭</button>
         <span class="ktv-time" id="ktvTime">0:00 / 2:41</span>
       </div>
-      <div class="ktv-controls">
-        <button class="btn ghost sm" id="earlyBtn" type="button">歌詞快 1 秒</button>
-        <button class="btn ghost sm" id="lateBtn" type="button">歌詞慢 1 秒</button>
-        <span class="ktv-hint" id="offsetLabel" style="margin:0">對齊：準時</span>
-      </div>
-      <p class="ktv-hint">用法：先按上面 Suno 播放器的播放，再按「跟著唱」，兩個同時開始，歌詞就會跟上。覺得對不上時，點任一句歌詞可以直接跳到那一句，或用「<span class="nw">快 1 秒</span>／<span class="nw">慢 1 秒</span>」微調。</p>
+      <p class="ktv-hint">按播放，歌詞就跟著音樂走；暫停、快轉、點任一句歌詞，都會自動對上，不用再按兩次。</p>
       <div class="ktv-box" id="ktvBox" aria-live="off"></div>
       <div class="copy-row"><button class="btn ghost" id="copyLyric" type="button">複製歌詞</button></div>
     </div>
@@ -133,25 +129,25 @@ footer a{color:#f2c14e}
 <script>
 (function(){
 'use strict';
-var LINES=[["遙遠的東方有一棵樹", 6.0, 9.5, 1], ["他的名字叫扶桑神木", 9.5, 13.0, 0], ["傳說十個太陽輪流住", 13.0, 16.5, 0], ["后羿射日傳說這裡出", 16.5, 20.0, 0], ["王母娘娘也有蟠桃樹", 20.5, 24.0, 1], ["三千六百仙桃猴子顧", 24.0, 27.5, 0], ["悟空想吃桃子管不住", 27.5, 31.0, 0], ["五指山裡撞牆還迷路", 31.0, 34.5, 0], ["王老先生有塊地", 35.0, 37.5, 1], ["（咿呀咿呀唷）", 37.5, 39.3, 0], ["他在田裡養小鴨", 39.3, 41.8, 0], ["（咿呀咿呀唷）", 41.8, 43.6, 0], ["我的身邊有棵樹", 43.6, 46.1, 0], ["（咿呀咿呀唷）", 46.1, 47.9, 0], ["他在團隊當教練", 47.9, 50.4, 0], ["（咿呀咿呀唷）", 50.4, 52.2, 0], ["榕樹、樟樹、鳳凰木", 53.0, 56.5, 1], ["松樹、桃樹、椰子樹", 56.5, 60.0, 0], ["柳樹、楓樹、阿里山神木", 60.0, 63.5, 0], ["這是一棵千變萬化的樹", 63.5, 67.0, 0], ["他是創作的樹", 67.5, 71.0, 1], ["點子滿滿藏不住", 71.0, 74.5, 0], ["他是團隊的樹", 74.5, 78.0, 0], ["溝通就像變魔術", 78.0, 81.5, 0], ["他像一棵大榕樹", 82.0, 85.5, 1], ["又像一棵開花樹", 85.5, 89.0, 0], ["有夢想，有熱情", 89.0, 92.5, 0], ["擁有無數的祝福", 92.5, 96.0, 0], ["他是朋友的樹", 96.5, 100.0, 1], ["愛說故事讓你悟", 100.0, 103.5, 0], ["他是夥伴的樹", 103.5, 107.0, 0], ["永遠支持你的路", 107.0, 110.5, 0], ["這世界有好多好多樹", 111.0, 114.5, 1], ["而我身邊這棵最特殊", 114.5, 118.0, 0], ["就是這棵不一樣的樹！", 118.0, 121.5, 0], ["他的名字就叫吳大樹！", 121.5, 126.0, 0], ["大樹！生日快樂！", 134.5, 137.5, 1], ["恭祝你福壽與天齊", 137.5, 140.5, 0], ["慶賀你生辰快樂", 140.5, 143.5, 0], ["年年都有今日", 143.5, 146.5, 0], ["歲歲都有今朝", 146.5, 149.5, 0], ["恭喜你，恭喜你！", 149.5, 153.0, 0], ["生日快樂！", 153.0, 158.0, 0]];
-var DUR=161.16;
-var LYRIC_TEXT="遙遠的東方有一棵樹\n他的名字叫扶桑神木\n傳說十個太陽輪流住\n后羿射日傳說這裡出\n王母娘娘也有蟠桃樹\n三千六百仙桃猴子顧\n悟空想吃桃子管不住\n五指山裡撞牆還迷路\n王老先生有塊地\n（咿呀咿呀唷）\n他在田裡養小鴨\n（咿呀咿呀唷）\n我的身邊有棵樹\n（咿呀咿呀唷）\n他在團隊當教練\n（咿呀咿呀唷）\n榕樹、樟樹、鳳凰木\n松樹、桃樹、椰子樹\n柳樹、楓樹、阿里山神木\n這是一棵千變萬化的樹\n他是創作的樹\n點子滿滿藏不住\n他是團隊的樹\n溝通就像變魔術\n他像一棵大榕樹\n又像一棵開花樹\n有夢想，有熱情\n擁有無數的祝福\n他是朋友的樹\n愛說故事讓你悟\n他是夥伴的樹\n永遠支持你的路\n這世界有好多好多樹\n而我身邊這棵最特殊\n就是這棵不一樣的樹！\n他的名字就叫吳大樹！\n大樹！生日快樂！\n恭祝你福壽與天齊\n慶賀你生辰快樂\n年年都有今日\n歲歲都有今朝\n恭喜你，恭喜你！\n生日快樂！";
-var offset=0, playing=false, baseT=0, startPerf=0, raf=0, cur=-1;
-var box=document.getElementById('ktvBox'), playBtn=document.getElementById('playBtn'), timeEl=document.getElementById('ktvTime'), offsetEl=document.getElementById('offsetLabel');
+var LINES=[["遙遠的東方有一棵樹", 9.54, 12.88, 1], ["他的名字叫扶桑神木", 12.88, 17.26, 0], ["傳說十個太陽輪流住", 17.26, 20.75, 0], ["后羿射日傳說這裡出", 20.75, 26.1, 0], ["王母娘娘也有蟠桃樹", 26.1, 29.13, 1], ["三千六百仙桃猴子顧", 29.13, 33.84, 0], ["悟空想吃桃子管不住", 33.84, 37.15, 0], ["五指山裡撞牆還迷路", 37.15, 42.1, 0], ["王老先生有塊地", 42.1, 44.46, 1], ["(咿呀咿呀唷)", 44.46, 46.24, 0], ["他在田裡養小鴨", 46.24, 48.64, 0], ["(咿呀咿呀唷)", 48.64, 50.38, 0], ["我的身邊有棵樹", 50.38, 52.8, 0], ["(咿呀咿呀唷)", 52.8, 54.56, 0], ["他在團隊當教練", 54.56, 56.86, 0], ["(咿呀咿呀唷)", 56.86, 58.72, 0], ["榕樹、樟樹、鳳凰木", 58.72, 60.64, 1], ["松樹、桃樹、椰子樹", 60.64, 62.8, 0], ["柳樹、楓樹、阿里山神木", 62.8, 65.12, 0], ["這是一棵千變萬化的樹", 65.12, 67.15, 0], ["他是創作的樹", 67.15, 68.96, 1], ["點子滿滿藏不住", 68.96, 70.83, 0], ["他是團隊的樹", 70.83, 73.12, 0], ["溝通就像變魔術", 73.12, 75.12, 0], ["他像一棵大榕樹", 75.12, 76.95, 1], ["又像一棵開花樹", 76.95, 79.52, 0], ["有夢想，有熱情", 79.52, 81.35, 0], ["擁有無數的祝福", 81.35, 83.36, 0], ["他是朋友的樹", 83.36, 85.21, 1], ["愛說故事讓你悟", 85.21, 87.52, 0], ["他是夥伴的樹", 87.52, 89.35, 0], ["永遠支持你的路", 89.35, 91.36, 0], ["這世界有好多好多樹", 91.36, 93.92, 1], ["而我身邊這棵最特殊", 93.92, 95.98, 0], ["就是這棵不一樣的樹！", 95.98, 97.96, 0], ["他的名字就叫吳大樹！", 97.96, 134.4, 0], ["大樹！生日快樂！", 134.4, 136.19, 1], ["恭祝你福壽與天齊", 136.19, 139.24, 0], ["慶賀你生辰快樂", 139.24, 141.41, 0], ["年年都有今日", 141.41, 143.36, 0], ["歲歲都有今朝", 143.36, 145.7, 0], ["恭喜你，恭喜你！", 145.7, 150.28, 0], ["生日快樂！", 150.28, 160.84, 0]];
+var DUR=160.84;
+var LYRIC_TEXT="遙遠的東方有一棵樹\n他的名字叫扶桑神木\n傳說十個太陽輪流住\n后羿射日傳說這裡出\n王母娘娘也有蟠桃樹\n三千六百仙桃猴子顧\n悟空想吃桃子管不住\n五指山裡撞牆還迷路\n王老先生有塊地\n(咿呀咿呀唷)\n他在田裡養小鴨\n(咿呀咿呀唷)\n我的身邊有棵樹\n(咿呀咿呀唷)\n他在團隊當教練\n(咿呀咿呀唷)\n榕樹、樟樹、鳳凰木\n松樹、桃樹、椰子樹\n柳樹、楓樹、阿里山神木\n這是一棵千變萬化的樹\n他是創作的樹\n點子滿滿藏不住\n他是團隊的樹\n溝通就像變魔術\n他像一棵大榕樹\n又像一棵開花樹\n有夢想，有熱情\n擁有無數的祝福\n他是朋友的樹\n愛說故事讓你悟\n他是夥伴的樹\n永遠支持你的路\n這世界有好多好多樹\n而我身邊這棵最特殊\n就是這棵不一樣的樹！\n他的名字就叫吳大樹！\n大樹！生日快樂！\n恭祝你福壽與天齊\n慶賀你生辰快樂\n年年都有今日\n歲歲都有今朝\n恭喜你，恭喜你！\n生日快樂！";
+var audio=document.getElementById('audio'), cur=-1, raf=0;
+var box=document.getElementById('ktvBox'), playBtn=document.getElementById('playBtn'), timeEl=document.getElementById('ktvTime');
 var els=LINES.map(function(l){var d=document.createElement('span');d.className='kl'+(l[3]?' gap':'');d.textContent=l[0];box.appendChild(d);return d;});
 function fmt(t){t=Math.max(0,t);var m=Math.floor(t/60),s=Math.floor(t%60);return m+':'+(s<10?'0':'')+s;}
-function now(){return playing?(performance.now()-startPerf)/1000+baseT:baseT;}
 function glide(to){var from=box.scrollTop,t0=performance.now(),D=450;function step(n){var k=Math.min(1,(n-t0)/D);box.scrollTop=from+(to-from)*(1-Math.pow(1-k,3));if(k<1)requestAnimationFrame(step);}requestAnimationFrame(step);}
-function render(){var t=now()+offset,act=-1,i;for(i=0;i<LINES.length;i++){if(t>=LINES[i][1])act=i;else break;}for(i=0;i<LINES.length;i++){var p=0;if(i<act)p=100;else if(i===act){var l=LINES[i];p=Math.max(0,Math.min(100,(t-l[1])/(l[2]-l[1])*100));}els[i].style.setProperty('--p',p.toFixed(1)+'%');}if(act!==cur){if(cur>=0)els[cur].classList.remove('on');cur=act;if(act>=0){els[act].classList.add('on');glide(els[act].offsetTop-box.clientHeight/2+els[act].offsetHeight/2);}else glide(0);}timeEl.textContent=fmt(t)+' / 2:41';}
-function loop(){render();if(playing){if(now()>=DUR){pause();baseT=0;render();return;}raf=requestAnimationFrame(loop);}}
-function play(){if(!playing){playing=true;startPerf=performance.now();playBtn.textContent='❚❚ 暫停';loop();}}
-function pause(){playing=false;cancelAnimationFrame(raf);baseT=now();playBtn.textContent='▶ 跟著唱';render();}
-playBtn.addEventListener('click',function(){playing?pause():play();});
-document.getElementById('rewindBtn').addEventListener('click',function(){baseT=0;if(playing)startPerf=performance.now();render();});
-function setOffset(v){offset=v;offsetEl.textContent=v===0?'對齊：準時':(v>0?'對齊：歌詞快 '+v+' 秒':'對齊：歌詞慢 '+(-v)+' 秒');render();}
-document.getElementById('earlyBtn').addEventListener('click',function(){setOffset(offset+1);});
-document.getElementById('lateBtn').addEventListener('click',function(){setOffset(offset-1);});
-els.forEach(function(el,i){el.addEventListener('click',function(){baseT=LINES[i][1];if(playing)startPerf=performance.now();render();});});
+function render(){var t=audio.currentTime||0,act=-1,i;for(i=0;i<LINES.length;i++){if(t>=LINES[i][1])act=i;else break;}for(i=0;i<LINES.length;i++){var p=0;if(i<act)p=100;else if(i===act){var l=LINES[i];p=Math.max(0,Math.min(100,(t-l[1])/(l[2]-l[1])*100));}els[i].style.setProperty('--p',p.toFixed(1)+'%');}if(act!==cur){if(cur>=0)els[cur].classList.remove('on');cur=act;if(act>=0){els[act].classList.add('on');glide(els[act].offsetTop-box.clientHeight/2+els[act].offsetHeight/2);}else glide(0);}timeEl.textContent=fmt(t)+' / 2:41';}
+function loop(){render();if(!audio.paused&&!audio.ended)raf=requestAnimationFrame(loop);}
+function syncBtn(){playBtn.textContent=audio.paused?'▶ 播放跟著唱':'❚❚ 暫停';}
+audio.addEventListener('play',function(){syncBtn();loop();});
+audio.addEventListener('pause',function(){syncBtn();cancelAnimationFrame(raf);render();});
+audio.addEventListener('ended',function(){syncBtn();cancelAnimationFrame(raf);render();});
+audio.addEventListener('seeked',render);
+audio.addEventListener('loadedmetadata',render);
+playBtn.addEventListener('click',function(){if(audio.paused){audio.play();}else{audio.pause();}});
+document.getElementById('rewindBtn').addEventListener('click',function(){audio.currentTime=0;render();});
+els.forEach(function(el,i){el.addEventListener('click',function(){audio.currentTime=LINES[i][1]+0.01;audio.play();render();});});
 document.getElementById('copyLyric').addEventListener('click',function(){var t=this;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(LYRIC_TEXT).then(function(){t.textContent='已複製';setTimeout(function(){t.textContent='複製歌詞';},1600);});}else{t.textContent='請手動選取歌詞複製';setTimeout(function(){t.textContent='複製歌詞';},2000);}});
 render();
 /* ---- 大螢幕輪播：8 張，12 秒一張，滑鼠移上去暫停 ---- */
