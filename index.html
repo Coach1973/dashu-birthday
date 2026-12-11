@@ -55,6 +55,7 @@ main{padding:40px 0 72px}
 footer{background:#123524;color:#f7ead0;padding:48px 0 64px;border-top:6px solid #c9a24b}
 footer .big{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(30px,3.6vw,44px);line-height:1.3;margin:0 0 20px;color:#fff8e6}
 footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:21px}
+footer .visit{color:#f2c14e;font-size:21px;margin:0 0 20px}
 footer a{color:#f2c14e}
 @media (max-width:900px){.ktv-box{height:380px;padding:120px 4px 140px}.kl{font-size:22px}.kl.on{font-size:25px}body{font-size:21px}.slide figcaption b{font-size:24px}header h1{font-size:30px}header .kicker{font-size:20px;letter-spacing:.08em}}
 @media (prefers-reduced-motion:reduce){.slide{transition:none}}
@@ -118,6 +119,7 @@ footer a{color:#f2c14e}
 <footer>
   <div class="wrap">
     <p class="big">年年都有今日，<br>歲歲都有今朝——<br>謝謝你們，讓大樹的每一年都有生日快樂。</p>
+    <p class="visit" id="visitCount"></p>
     <ul>
       <li>本網頁由 Muse AI 製作</li>
       <li>出品人 <a href="https://www.bymyway.com/" target="_blank" rel="noopener">大樹教練</a></li>
@@ -164,6 +166,9 @@ car.addEventListener('mouseleave',auto);
 car.addEventListener('focusin',function(){clearInterval(timer);});
 car.addEventListener('focusout',auto);
 auto();
+/* ---- 瀏覽計數：讀平台已有的被打開次數，不另外裝計數器 ---- */
+var vc=document.getElementById('visitCount');
+if(vc&&window.fetch){fetch('/api/curated/open-counts',{credentials:'same-origin'}).then(function(r){return r.json();}).then(function(c){var n=c['event.bymyway.com/curated/dashu-birthday'];if(typeof n==='number'){vc.textContent='這頁已經被打開 '+n+' 次';}}).catch(function(){});}
 })();
 </script>
 </body>
